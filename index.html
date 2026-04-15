@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevillaSync - Music Streaming</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-music"
+                    style="border: 3px solid var(--spotify-green); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 1rem;"></i>
+                <span>eTukar</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active" id="home-nav"><i class="fas fa-home"></i> Home</a>
+                <a href="#" id="search-nav"><i class="fas fa-search"></i> Search</a>
+                <a href="#" id="library-nav"><i class="fas fa-book"></i> Your Library</a>
+            </nav>
+            <div class="playlists">
+                <p class="section-title">Playlists</p>
+                <ul id="playlist-list">
+                    <li id="create-playlist-btn"><i class="fas fa-plus-square"></i> Create Playlist</li>
+                    <li id="liked-songs-nav"><i class="fas fa-heart"></i> Liked Songs</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search for songs or artists...">
+                </div>
+            </header>
+
+            <div id="main-view">
+                <section class="content-section" id="albums-section">
+                    <h2>Albums</h2>
+                    <div class="album-grid" id="album-grid">
+                        <!-- Albums will be injected here -->
+                    </div>
+                </section>
+
+                <section class="content-section" id="songs-section">
+                    <div class="section-header">
+                        <h2 id="songs-title">All Songs</h2>
+                        <button id="show-all-btn" style="display: none;">Show All</button>
+                    </div>
+                    <div class="song-list-container">
+                        <table class="song-list">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>Artist</th>
+                                    <th>Album</th>
+                                    <th><i class="far fa-clock"></i></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="song-list-body">
+                                <!-- Songs will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <!-- Player Bar -->
+        <footer class="player-bar">
+            <div class="now-playing">
+                <img id="current-cover" src="https://via.placeholder.com/60" alt="Cover">
+                <div class="track-info">
+                    <p id="current-title">Select a song</p>
+                    <p id="current-artist">-</p>
+                </div>
+                <button class="heart-btn" id="main-heart-btn"><i class="far fa-heart"></i></button>
+            </div>
+
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <button id="shuffle-btn" title="Shuffle"><i class="fas fa-random"></i></button>
+                    <button id="prev-btn" title="Previous"><i class="fas fa-step-backward"></i></button>
+                    <button id="play-pause-btn" class="play-btn" title="Play/Pause"><i
+                            class="fas fa-play-circle"></i></button>
+                    <button id="next-btn" title="Next"><i class="fas fa-step-forward"></i></button>
+                    <button id="repeat-btn" title="Repeat"><i class="fas fa-redo"></i></button>
+                </div>
+                <div class="progress-container">
+                    <span id="current-time">0:00</span>
+                    <input type="range" id="progress-bar" min="0" max="100" value="0">
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="volume-controls">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="volume-bar" min="0" max="100" value="80">
+            </div>
+        </footer>
+    </div>
+
+    <!-- Playlist Modal -->
+    <div id="playlist-modal" class="modal">
+        <div class="modal-content">
+            <h3>Create New Playlist</h3>
+            <input type="text" id="playlist-name-input" placeholder="Playlist Name">
+            <div class="modal-buttons">
+                <button id="cancel-playlist">Cancel</button>
+                <button id="confirm-playlist">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Playlist Modal -->
+    <div id="add-to-playlist-modal" class="modal">
+        <div class="modal-content">
+            <h3>Add to Playlist</h3>
+            <div id="playlist-options">
+                <!-- Playlists will be listed here -->
+            </div>
+            <div class="modal-buttons">
+                <button id="close-add-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player"></audio>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
